@@ -25,12 +25,17 @@ db = firestore.client()
 # ---------------- GOOGLE LOGIN ----------------
 st.title("🔥 Smart Fat Loss Tracker")
 
+# this works ONLY on Streamlit Cloud with authentication enabled
 user = st.experimental_user
-if not user or not user.email:
-    st.warning("Please deploy on Streamlit Cloud and sign in with Google.")
+
+# ---- LOGIN CHECK ----
+if not user or "email" not in user:
+    st.warning("🔐 Please sign in with Google from the top-right corner to continue.")
     st.stop()
 
-email = user.email
+email = user["email"]
+st.success(f"✔ Logged in as: {email}")
+
 user_ref = db.collection("users").document(email)
 
 # ---------------- FOOD DATABASE ----------------
@@ -46,7 +51,7 @@ food_db = {
     "Chickpeas 100g": (160, 9, 27),
     "Sprouts 100g": (80, 7, 13),
     "Dal 1 bowl": (140, 8, 20),
-    "Vegetables 1 bowl": (50, 3, 10)
+    "Vegetables 1 bowl": (50, 3, 10),
 }
 
 # ---------------- DATE ----------------
@@ -56,12 +61,15 @@ def meal(title, key):
     food = st.selectbox(title, food_db.keys(), key=key)
     qty = st.number_input("Qty", 0.0, 5.0, 1.0, 0.5, key=key+"q")
     cal, pro, carb = food_db[food]
-    return cal*qty, pro*qty, carb*qty
+    return cal * qty, pro * qty, carb * qty
 
 c1, c2, c3 = st.columns(3)
-with c1: b = meal("🍳 Breakfast", "b")
-with c2: l = meal("🍛 Lunch", "l")
-with c3: d = meal("🌙 Dinner", "d")
+with c1:
+    b = meal("🍳 Breakfast", "b")
+with c2:
+    l = meal("🍛 Lunch", "l")
+with c3:
+    d = meal("🌙 Dinner", "d")
 
 total_cal = b[0] + l[0] + d[0]
 total_pro = b[1] + l[1] + d[1]
@@ -84,15 +92,17 @@ else:
 
 # ---------------- SAVE DAY ----------------
 if st.button("💾 Save Day"):
-    user_ref.collection("logs").document(str(selected_date)).set({
-        "date": str(selected_date),
-        "calories": total_cal,
-        "burned": burned,
-        "net": net,
-        "protein": total_pro,
-        "weight": weight,
-        "verdict": verdict
-    })
+    user_ref.collection("logs").document(str(selected_date)).set(
+        {
+            "date": str(selected_date),
+            "calories": total_cal,
+            "burned": burned,
+            "net": net,
+            "protein": total_pro,
+            "weight": weight,
+            "verdict": verdict,
+        }
+    )
     st.success("Saved to cloud!")
 
 # ---------------- LOAD HISTORY ----------------
@@ -114,7 +124,9 @@ if data:
     last7 = df.tail(7)
     avg_net = int(last7["net"].mean())
     avg_pro = int(last7["protein"].mean())
-    wt_change = round(last7["weight"].iloc[0] - last7["weight"].iloc[-1], 2)
+    wt_change = round(
+        last7["weight"].iloc[0] - last7["weight"].iloc[-1], 2
+    )
 
     st.subheader("📅 Weekly Fat Loss Report")
     st.write(f"Avg Net Calories: {avg_net}")
@@ -124,6 +136,7 @@ if data:
     # ---------------- GOAL ETA ----------------
     weekly_deficit = (CAL_TARGET - avg_net) * 7
     remaining = last7["weight"].iloc[-1] - GOAL_WEIGHT
+
     if weekly_deficit > 0:
         weeks = int((remaining * 7700) / weekly_deficit)
         st.success(f"🎯 Estimated time to reach 80 kg: {weeks} weeks")
@@ -144,9 +157,10 @@ if data:
         return buffer
 
     pdf = generate_pdf()
+
     st.download_button(
         "📄 Download Weekly PDF Report",
         data=pdf,
         file_name="weekly_fat_loss_report.pdf",
-        mime="application/pdf"
+        mime="application/pdf",
     )
