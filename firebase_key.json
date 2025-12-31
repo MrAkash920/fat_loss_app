@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "fat-loss-tracker-a12c1",
+  "private_key_id": "8887c8a6d9e3d747ce8790e7209bcade8d15af11",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCt60h/OaPfN6/3\n2fKmwywnDSuEows4+/AM4mOVQ+g1MY4LUTftRj86PUeodkMZD90gvYRhGdXEAyyC\ngRtmJEazPAi5UMjkz9OnH7v04pKj4gWH6/wNQxlU2qYNmYyqxJ0Ca86pW3V2F76Y\nmgIzf9ttfj7J2reO6RVhC8SHF1KlyN20kCG3+7aDrAB+IUfwsunZ/g1AKOZUHsOd\n74Jg9nyvxiU59oQ7bTid8Chn//igd+nnYDwt0CQMd/nllMzqYmHkD42cV98qag8R\nSNqkbhFbw6Ec2ggunyWOi077JnnP8di2sVHEtkwfJPH7BFT9tisWzz8VEGBMk0zx\nj8bt3qypAgMBAAECggEAAKXlxNiXFTVKADnwwwFGogBnXWAspoxwM4/NmnA55CZr\n0PwDyvVYUUnls5Twg2LW8VMgmNg9tbjRhRXlUZRGM/OpC+AnPOgGH6x0izXIResE\njqamr15Snm4XNWnMwLh/pg6kmcsgW+/Xmw4jbH88oCmxrBegBbg+y6FUXN5tnFrq\npQMRmWP0GoAM41t4em86YRo8vWSUVdfYY6mZOEiDaEOckihFOP+z4mL65VNBwXK8\nLG2kbPhfQgYXAfWx9bpZqTkDVX5quVRwMHsO0iLNyySSVHgyen8QeqLV8XuyXSHJ\nyeX0NC4tVtS9wvN/Jy+liJd+NQnIz2RiSeC3fjMCoQKBgQDxsGn2jqZUQl1dvEEH\nMQgIZ6E8yJRRjk3tEWhmO3hnXyHcCI4B0gbQoTQBGWhLcNdLJ3EEY3dMcKVlNTsP\n64SNAXZrTZjNiCjzftMaRSMW/0hxHhZQBbaEf9JcakouY/b4/zJq4u7eeXYkaJau\nIB+Sn3EVj64sOaAIWfysaPklIQKBgQC4N5ftdvetJbh8LZJ5WJVN3XheD99MRnps\nxWmsh2rThZmx1pzYngHoOKHfqaNBJGetKV98o1cMnxItmbE6QkCykbszoqsll9NZ\nZYi8Z/+D+UrvtDq0MbMiNGA+EUQXLz3h0uj1J+FaqANvHRS2+rPP8lncgq2P0wXf\nqJ+JzkIOiQKBgQCcXwmP7meLKI0D8qMYJg8OcQ4PJ69evPWKJrMnQd768sATfq1y\nXBLwtPvSoj+qX83L4C7tKfWrzU4Vl0UpXbYbDREzB7ePc0Mbl7i5zHWRkYWrOk4x\nZCDcxV6zUEnCjgbivyo9oanu4yMfF1Q2QK5szR/7VUTZdEcoYCBs5FYeQQKBgEZS\noqK5+Y6VibmNxA6irExPMTXnJTz+4plHOzHrd/JLXAKxhKqElwHJLLIvFe02MoW9\n93+i8wYUa2IQ+8Dbrcr9KtNpU6BENyA3TF1v7fC5Z8vdp1NGbbWu/NZ0zON021Cr\nrNZ5ZOOwo671EQVQ6veE8pzlHdB7pBBfVJfMrxbRAoGASWi3wMemGE3bl20sWXxj\ng/Fa+2RxiAGK4cEuSOHtjZ2FkuS00DRcZdfp3ppYPEhxffm7X54Vby5H3pkbF/Na\neW5c3OE0JgHN44LcvLTTo3Xk+UpW8cPZbsmC6OSScV4bO109EAc0eKBWI40FuUYV\nVGsd9ojoag88/N22kg4pjQI=\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@fat-loss-tracker-a12c1.iam.gserviceaccount.com",
+  "client_id": "108982222103575316600",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40fat-loss-tracker-a12c1.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
